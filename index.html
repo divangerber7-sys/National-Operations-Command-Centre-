@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MGSA National Operations Command Centre</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B3A5C;--blue:#2E75B6;--purple:#5C3A7A;--teal:#0D6E6E;
+  --text:#1A1A1A;--text2:#595959;--border:#CCCCCC;
+  --bg:#F8F9FA;--bg2:#F2F2F2;
+  --rf:#F4CCCC;--rt:#A61C00;
+  --of:#FCE4D6;--ot:#C55A11;
+  --af:#FFF3CD;--at:#9C6500;
+  --gf:#D9EAD3;--gt:#1E6B3C;
+  --bf:#D6E4F0;--bt:#1B3A5C;
+  --pf:#EDE4F5;--pt:#5C3A7A;
+}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;color:var(--text);background:#fff}
+
+/* HEADER */
+.pg-hdr{background:var(--navy);display:flex;flex-direction:column}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 0}
+.hdr-org{font-size:11px;font-weight:700;color:rgba(255,255,255,.65);letter-spacing:.1em;text-transform:uppercase}
+.hdr-ref{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.04em}
+.hdr-main{padding:12px 24px 0}
+.hdr-title{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.3px}
+.hdr-sub{font-size:13px;color:rgba(255,255,255,.65);margin-top:4px}
+
+/* PURE-CSS TABS */
+.tab-radios{display:none}
+.tab-bar{display:flex;padding:0 24px;gap:0;overflow-x:auto;margin-top:12px}
+.tab{padding:12px 20px;font-size:13px;font-weight:700;cursor:pointer;color:rgba(255,255,255,.5);border-bottom:3px solid transparent;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;transition:color .15s,border-color .15s;user-select:none}
+.tab:hover{color:rgba(255,255,255,.85)}
+.panel{display:none;padding:24px}
+
+#t1:checked ~ .pg-hdr .tab[for="t1"],
+#t2:checked ~ .pg-hdr .tab[for="t2"],
+#t3:checked ~ .pg-hdr .tab[for="t3"],
+#t4:checked ~ .pg-hdr .tab[for="t4"],
+#t5:checked ~ .pg-hdr .tab[for="t5"],
+#t6:checked ~ .pg-hdr .tab[for="t6"],
+#t7:checked ~ .pg-hdr .tab[for="t7"]
+{color:#fff;border-bottom-color:rgba(255,255,255,.9)}
+
+#t1:checked ~ #p1,
+#t2:checked ~ #p2,
+#t3:checked ~ #p3,
+#t4:checked ~ #p4,
+#t5:checked ~ #p5,
+#t6:checked ~ #p6,
+#t7:checked ~ #p7
+{display:block}
+
+/* METRIC CARDS */
+.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.mc{background:var(--bg);border:.5px solid var(--border);border-radius:6px;padding:14px 16px}
+.ml{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);margin-bottom:4px}
+.mv{font-size:24px;font-weight:700}
+.ms{font-size:11px;color:var(--text2);margin-top:3px}
+
+/* SECTION TITLE */
+.st{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);margin-bottom:10px}
+
+/* BADGES */
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:3px;white-space:nowrap}
+.bc{background:var(--rf);color:var(--rt)}
+.bh{background:var(--of);color:var(--ot)}
+.bm{background:var(--af);color:var(--at)}
+.bg{background:var(--gf);color:var(--gt)}
+.bp{background:var(--bf);color:var(--bt)}
+.bpu{background:var(--pf);color:var(--pt)}
+
+/* TABLES */
+.tw{overflow-x:auto;border:.5px solid var(--border);border-radius:6px;margin-bottom:16px}
+.tw.sh{max-height:480px;overflow-y:auto}
+.dt{width:100%;border-collapse:collapse;font-size:12px}
+.dt th{background:var(--navy);color:#fff;padding:9px 10px;font-weight:700;font-size:11px;text-align:left;position:sticky;top:0;z-index:2;white-space:nowrap;letter-spacing:.05em;text-transform:uppercase}
+.dt td{padding:8px 10px;border-bottom:.5px solid var(--border);vertical-align:top}
+.dt tr:last-child td{border-bottom:none}
+.dt tr:hover td{background:var(--bg2)}
+
+/* LAYOUT */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.cg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.cb{background:var(--bg);border:.5px solid var(--border);border-radius:6px;padding:14px;margin-bottom:16px}
+.cb0{background:var(--bg);border:.5px solid var(--border);border-radius:6px;padding:14px;margin-bottom:0}
+
+/* CARDS */
+.card{background:#fff;border:.5px solid var(--border);border-left:4px solid;border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.card:last-child{margin-bottom:0}
+.card-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.card-title{font-size:13px;font-weight:700}
+.card-sub{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* PROGRESS BARS */
+.cbar-wrap{margin-bottom:9px}
+.cbar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.cbar{height:12px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.cbar-fill{height:100%;border-radius:3px}
+
+/* STAT ROWS */
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:.5px solid var(--border);font-size:12px}
+.stat-row:last-child{border-bottom:none}
+.stat-label{color:var(--text2);flex:1;padding-right:8px}
+.stat-val{font-weight:700;text-align:right}
+
+/* NOTICE */
+.notice{border:.5px solid;border-radius:6px;padding:11px 13px;margin-bottom:10px;font-size:12px;line-height:1.6}
+.notice:last-child{margin-bottom:0}
+.notice-r{background:var(--rf);border-color:#E24B4A;color:var(--rt)}
+.notice-a{background:var(--of);border-color:#EF9F27;color:var(--ot)}
+.notice-g{background:var(--gf);border-color:#4CAF50;color:var(--gt)}
+.notice-b{background:var(--bf);border-color:var(--blue);color:var(--bt)}
+
+/* RAG DOTS */
+.rag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;flex-shrink:0}
+.rag-r{background:#E24B4A}
+.rag-a{background:#EF9F27}
+.rag-g{background:#4CAF50}
+.rag-b{background:#2E75B6}
+.rag-p{background:#5C3A7A}
+
+/* STATUS INDICATOR STRIP */
+.svc-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:.5px solid var(--border);font-size:12px}
+.svc-row:last-child{border-bottom:none}
+.svc-name{font-weight:700;min-width:220px}
+.svc-meta{color:var(--text2);flex:1;padding:0 10px;font-size:11px}
+.svc-pct{font-size:11px;color:var(--text2);min-width:60px;text-align:right;padding-right:10px}
+.svc-status{min-width:90px;text-align:right}
+
+/* HEATMAP */
+.hc-5{background:#fcebeb;color:#791F1F;font-weight:700;text-align:center;padding:7px 5px;border:.5px solid var(--border);font-size:11px}
+.hc-4{background:#FCE4D6;color:#712B13;font-weight:700;text-align:center;padding:7px 5px;border:.5px solid var(--border);font-size:11px}
+.hc-3{background:#FFF3CD;color:#9C6500;font-weight:700;text-align:center;padding:7px 5px;border:.5px solid var(--border);font-size:11px}
+.hc-2{background:#D9EAD3;color:#1E6B3C;font-weight:700;text-align:center;padding:7px 5px;border:.5px solid var(--border);font-size:11px}
+.hc-1{background:#F2F2F2;color:#595959;font-weight:700;text-align:center;padding:7px 5px;border:.5px solid var(--border);font-size:11px}
+.hc-lbl{background:var(--navy);color:#fff;font-size:10px;font-weight:700;padding:6px 5px;text-align:center;border:.5px solid var(--border);white-space:nowrap}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:.5px solid var(--border)}
+.tl-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.tl-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.tl-body{flex:1}
+.tl-time{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.tl-title{font-size:12px;font-weight:700;margin-bottom:2px}
+.tl-desc{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* UPTIME MINI BARS */
+.up-grid{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;margin-top:5px}
+.up-bar{height:18px;border-radius:2px}
+.up-g{background:#4CAF50}
+.up-a{background:#EF9F27}
+.up-r{background:#E24B4A}
+
+/* LEGEND */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-bottom:14px;align-items:center}
+.leg-dot{width:11px;height:11px;border-radius:2px;flex-shrink:0}
+
+p.intro{font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6}
+
+/* REGION MAP TABLE */
+.rmap{width:100%;border-collapse:collapse;font-size:12px}
+.rmap th{background:var(--navy);color:#fff;padding:8px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-align:left}
+.rmap td{padding:7px 10px;border-bottom:.5px solid var(--border);vertical-align:middle}
+.rmap tr:last-child td{border-bottom:none}
+.rmap tr:hover td{background:var(--bg2)}
+
+/* CHANNEL ROW */
+.ch-row{display:grid;grid-template-columns:180px 1fr 80px 90px;gap:0;align-items:center;padding:8px 10px;border-bottom:.5px solid var(--border);font-size:12px}
+.ch-row:last-child{border-bottom:none}
+.ch-name{font-weight:700}
+.ch-bar-wrap{padding:0 12px}
+.ch-bar{height:10px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.ch-fill{height:100%;border-radius:3px}
+.ch-vol{text-align:right;color:var(--text2)}
+.ch-stat{text-align:right}
+</style>
+</head>
+<body>
+
+<input class="tab-radios" type="radio" name="tabs" id="t1" checked>
+<input class="tab-radios" type="radio" name="tabs" id="t2">
+<input class="tab-radios" type="radio" name="tabs" id="t3">
+<input class="tab-radios" type="radio" name="tabs" id="t4">
+<input class="tab-radios" type="radio" name="tabs" id="t5">
+<input class="tab-radios" type="radio" name="tabs" id="t6">
+<input class="tab-radios" type="radio" name="tabs" id="t7">
+
+<div class="pg-hdr">
+  <div class="hdr-top">
+    <div class="hdr-org">MedRetail Group South Africa</div>
+    <div class="hdr-ref">OPS-NOCC-2025-006 &nbsp;|&nbsp; Q2 FY2025 &nbsp;|&nbsp; National Support Operations Centre</div>
+  </div>
+  <div class="hdr-main">
+    <div class="hdr-title">National Operations Command Centre</div>
+    <div class="hdr-sub">650 stores &bull; 120 clinical facilities &bull; eCommerce &bull; Loyalty &bull; WMS &bull; Distribution &bull; Live operational view &mdash; Q2 FY2025</div>
+  </div>
+  <div class="tab-bar">
+    <label class="tab" for="t1">Live Status</label>
+    <label class="tab" for="t2">Incidents</label>
+    <label class="tab" for="t3">Store Operations</label>
+    <label class="tab" for="t4">Infrastructure</label>
+    <label class="tab" for="t5">Service Desk</label>
+    <label class="tab" for="t6">Distribution &amp; WMS</label>
+    <label class="tab" for="t7">Continuity &amp; DR</label>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TAB 1 — LIVE STATUS -->
+<div class="panel" id="p1">
+
+  <div class="mrow">
+    <div class="mc"><div class="ml">Active P1 incidents</div><div class="mv" style="color:var(--rt)">2</div><div class="ms">ERP &amp; ISP degradation</div></div>
+    <div class="mc"><div class="ml">Stores impacted</div><div class="mv" style="color:var(--ot)">23</div><div class="ms">Of 650 total</div></div>
+    <div class="mc"><div class="ml">Overall service health</div><div class="mv" style="color:var(--at)">91%</div><div class="ms">Target 99.5%</div></div>
+    <div class="mc"><div class="ml">Open incidents (all)</div><div class="mv" style="color:var(--at)">14</div><div class="ms">P1:2 &bull; P2:5 &bull; P3:7</div></div>
+    <div class="mc"><div class="ml">eCommerce uptime</div><div class="mv" style="color:var(--gt)">99.8%</div><div class="ms">30-day rolling</div></div>
+    <div class="mc"><div class="ml">MTTR (this month)</div><div class="mv" style="color:var(--at)">3h 42m</div><div class="ms">Target: &lt;2h</div></div>
+    <div class="mc"><div class="ml">Planned changes today</div><div class="mv">4</div><div class="ms">2 in progress</div></div>
+    <div class="mc"><div class="ml">Service desk calls</div><div class="mv">1 247</div><div class="ms">Today &bull; SLA 84%</div></div>
+  </div>
+
+  <!-- Active P1 notices -->
+  <div class="notice notice-r">
+    <strong>P1-0441 &mdash; SAP ERP performance degradation &mdash; ACTIVE &mdash; 04:17 SAST</strong><br>
+    SAP S/4HANA response times elevated to 18&ndash;22 seconds across all modules. Root cause: Azure South Africa North I/O saturation during nightly batch processing window. 23 stores unable to process prescription dispensing records. MGSA Basis team and Microsoft Azure TAM engaged. Workaround: manual paper-based dispensing in affected stores. ETA to restore: 07:30 SAST.
+  </div>
+  <div class="notice notice-a">
+    <strong>P1-0440 &mdash; Vodacom ISP degradation &mdash; 23 stores &mdash; ACTIVE &mdash; 02:44 SAST</strong><br>
+    23 stores on the Vodacom MPLS estate experiencing packet loss of 18&ndash;34%. Affected regions: Gauteng North (11), Limpopo (8), Mpumalanga (4). Vodacom NOC engaged. SD-WAN failover to LTE backup activated on 19 of 23 stores. 4 stores (rural Limpopo) have no LTE fallback &mdash; operating on cached data mode. Vodacom SLA breach formally lodged.
+  </div>
+
+  <!-- Service health grid -->
+  <div class="cg">
+    <div>
+      <div class="cb0">
+        <div class="st">Platform service health &mdash; live</div>
+        <div style="background:#fff;border:.5px solid var(--border);border-radius:6px;overflow:hidden">
+          <div class="svc-row" style="background:var(--bg2)">
+            <span class="svc-name" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)">Service</span>
+            <span class="svc-meta" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)">Component</span>
+            <span class="svc-pct" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)">30d uptime</span>
+            <span class="svc-status" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)">Status</span>
+          </div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-r"></span>SAP S/4HANA ERP</span><span class="svc-meta">Finance, inventory, dispensing records</span><span class="svc-pct">97.1%</span><span class="svc-status"><span class="badge bc">Degraded</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>MEDITECH Clinical</span><span class="svc-meta">120 clinical facilities — patient records</span><span class="svc-pct">99.6%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>eCommerce platform</span><span class="svc-meta">Online store — 24/7 customer-facing</span><span class="svc-pct">99.8%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>Loyalty platform</span><span class="svc-meta">Salesforce — points, redemptions</span><span class="svc-pct">99.7%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-a"></span>Vodacom MPLS WAN</span><span class="svc-meta">23 stores packet loss 18&ndash;34%</span><span class="svc-pct">96.2%</span><span class="svc-status"><span class="badge bh">Degraded</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>POS &mdash; Retail estate</span><span class="svc-meta">650 stores — Verifone terminals</span><span class="svc-pct">99.4%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>Dispensing system</span><span class="svc-meta">MedScript — 650 pharmacies</span><span class="svc-pct">99.3%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>WMS — Korber</span><span class="svc-meta">National distribution centres</span><span class="svc-pct">99.9%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>Azure cloud estate</span><span class="svc-meta">SA North region — primary host</span><span class="svc-pct">99.5%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>Microsoft 365</span><span class="svc-meta">Email, Teams, SharePoint</span><span class="svc-pct">99.9%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>Darktrace NDR</span><span class="svc-meta">Network threat detection — estate-wide</span><span class="svc-pct">100%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-a"></span>CrowdStrike EDR</span><span class="svc-meta">Endpoint — 41% coverage only</span><span class="svc-pct">99.8%</span><span class="svc-status"><span class="badge bm">Partial</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>ITSM (ServiceNow)</span><span class="svc-meta">Incident, change, service desk</span><span class="svc-pct">99.9%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+          <div class="svc-row"><span class="svc-name"><span class="rag rag-g"></span>AI analytics platform</span><span class="svc-meta">Customer analytics — non-suspended models</span><span class="svc-pct">99.2%</span><span class="svc-status"><span class="badge bg">Operational</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <!-- Today's changes -->
+      <div class="cb0">
+        <div class="st">Planned changes &mdash; today</div>
+        <div class="card" style="border-left-color:var(--at)">
+          <div class="card-hdr"><span class="card-title">CHG-2025-1182 &mdash; Azure NSG rule update</span><span class="badge bm">In progress</span></div>
+          <div class="card-sub">Azure Network Security Group rules updated for MEDITECH FHIR API endpoints. Change window: 02:00&ndash;04:00 SAST. Owner: VP Infrastructure.</div>
+        </div>
+        <div class="card" style="border-left-color:var(--at)">
+          <div class="card-hdr"><span class="card-title">CHG-2025-1183 &mdash; MedScript patch 4.7.2</span><span class="badge bm">In progress</span></div>
+          <div class="card-sub">Dispensing system patch applied to 310 stores. Second batch (340 stores) scheduled 06:00 SAST. Owner: Pharmacy IT.</div>
+        </div>
+        <div class="card" style="border-left-color:var(--gt)">
+          <div class="card-hdr"><span class="card-title">CHG-2025-1181 &mdash; ServiceNow workflow update</span><span class="badge bg">Complete</span></div>
+          <div class="card-sub">Priority routing rules for P1 pharmacy incidents updated. Completed 01:14 SAST. No issues.</div>
+        </div>
+        <div class="card" style="border-left-color:var(--bt);margin-bottom:0">
+          <div class="card-hdr"><span class="card-title">CHG-2025-1184 &mdash; Salesforce Loyalty release 3.2</span><span class="badge bp">Scheduled 22:00</span></div>
+          <div class="card-sub">Loyalty platform minor release. Points expiry notification engine. 30-minute maintenance window. Owner: CDO team.</div>
+        </div>
+      </div>
+
+      <!-- NOCC shift status -->
+      <div class="cb0">
+        <div class="st">NOCC shift &mdash; current</div>
+        <div class="stat-row"><span class="stat-label">Shift</span><span class="stat-val">Night &mdash; 00:00&ndash;08:00 SAST</span></div>
+        <div class="stat-row"><span class="stat-label">Shift manager</span><span class="stat-val">T. Dlamin&igrave;</span></div>
+        <div class="stat-row"><span class="stat-label">Analysts on duty</span><span class="stat-val">4 of 4 rostered</span></div>
+        <div class="stat-row"><span class="stat-label">Escalation duty manager</span><span class="stat-val">S. van der Merwe (VP Infra)</span></div>
+        <div class="stat-row"><span class="stat-label">P1 bridge open</span><span class="stat-val badge bc">Yes &mdash; P1-0441</span></div>
+        <div class="stat-row"><span class="stat-label">Next shift handover</span><span class="stat-val">08:00 SAST</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ TAB 2 — INCIDENTS -->
+<div class="panel" id="p2">
+
+  <p class="intro">MGSA incident management operates under a 4-priority framework (P1&ndash;P4) governed by the ITSM policy and ServiceNow platform. P1 incidents require NOCC bridge activation within 15 minutes and executive notification within 30 minutes. MTTR target is under 2 hours for P1 and 4 hours for P2. Current month MTTR is 3h 42m against the P1 target, driven by the SAP batch-window recurring pattern.</p>
+
+  <div class="mrow">
+    <div class="mc"><div class="ml">P1 open</div><div class="mv" style="color:var(--rt)">2</div><div class="ms">SLA: 2h MTTR</div></div>
+    <div class="mc"><div class="ml">P2 open</div><div class="mv" style="color:var(--ot)">5</div><div class="ms">SLA: 4h MTTR</div></div>
+    <div class="mc"><div class="ml">P3 open</div><div class="mv" style="color:var(--at)">7</div><div class="ms">SLA: 8h MTTR</div></div>
+    <div class="mc"><div class="ml">P1 MTTR (month)</div><div class="mv" style="color:var(--at)">3h 42m</div><div class="ms">Target: &lt;2h</div></div>
+    <div class="mc"><div class="ml">P1s this month</div><div class="mv">9</div><div class="ms">4 SAP &bull; 3 WAN &bull; 2 other</div></div>
+    <div class="mc"><div class="ml">Repeat incidents</div><div class="mv" style="color:var(--ot)">4</div><div class="ms">Same root cause</div></div>
+    <div class="mc"><div class="ml">SLA compliance</div><div class="mv" style="color:var(--at)">78%</div><div class="ms">Target: 95%</div></div>
+    <div class="mc"><div class="ml">PIRs outstanding</div><div class="mv" style="color:var(--at)">3</div><div class="ms">Post-incident reviews</div></div>
+  </div>
+
+  <!-- Open P1 / P2 incidents -->
+  <div class="st">Open P1 and P2 incidents</div>
+  <div class="tw" style="margin-bottom:20px">
+    <table class="dt">
+      <thead><tr>
+        <th style="width:90px">Ref</th>
+        <th style="width:60px">Priority</th>
+        <th>Title</th>
+        <th style="width:80px">Opened</th>
+        <th style="width:80px">Duration</th>
+        <th style="width:110px">Impact</th>
+        <th style="width:80px">Owner</th>
+        <th style="width:80px">Status</th>
+        <th>Latest update</th>
+      </tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">INC-0441</td><td><span class="badge bc">P1</span></td><td style="font-weight:700">SAP S/4HANA ERP performance degradation — Azure I/O saturation</td><td>04:17 today</td><td style="color:var(--rt)">2h 43m</td><td>23 stores, dispensing</td><td>VP Infra</td><td><span class="badge bh">In progress</span></td><td style="font-size:11px;color:var(--text2)">Azure TAM confirmed I/O bottleneck. Scaling event triggered. ETA 07:30.</td></tr>
+        <tr><td style="font-weight:700">INC-0440</td><td><span class="badge bc">P1</span></td><td style="font-weight:700">Vodacom MPLS packet loss — 23 stores Gauteng North, Limpopo, Mpumalanga</td><td>02:44 today</td><td style="color:var(--rt)">4h 16m</td><td>23 stores, WAN</td><td>VP Infra</td><td><span class="badge bh">In progress</span></td><td style="font-size:11px;color:var(--text2)">LTE backup active 19 stores. 4 rural stores on cached mode. SLA breach lodged.</td></tr>
+        <tr><td style="font-weight:700">INC-0438</td><td><span class="badge bh">P2</span></td><td>MedScript dispensing slow response — 14 Cape Town metro stores</td><td>Yesterday 19:22</td><td>11h 38m</td><td>14 stores</td><td>Pharmacy IT</td><td><span class="badge bm">Monitoring</span></td><td style="font-size:11px;color:var(--text2)">Workaround applied. DB query optimisation patch queued for 06:00 deployment.</td></tr>
+        <tr><td style="font-weight:700">INC-0437</td><td><span class="badge bh">P2</span></td><td>Loyalty points redemption timeout — eCommerce checkout flow</td><td>Yesterday 14:05</td><td>17h 55m</td><td>eCommerce</td><td>CDO team</td><td><span class="badge bm">Monitoring</span></td><td style="font-size:11px;color:var(--text2)">Salesforce API timeout threshold extended. Rate of failure dropped from 12% to 1.4%.</td></tr>
+        <tr><td style="font-weight:700">INC-0435</td><td><span class="badge bh">P2</span></td><td>CrowdStrike sensor failure — 38 store endpoints dropped from console</td><td>2 days ago</td><td>31h+</td><td>38 endpoints</td><td>CISO team</td><td><span class="badge bm">Monitoring</span></td><td style="font-size:11px;color:var(--text2)">Sensor reinstall underway. 22 of 38 restored. Remaining 16 scheduled today.</td></tr>
+        <tr><td style="font-weight:700">INC-0434</td><td><span class="badge bh">P2</span></td><td>MEDITECH FHIR API latency elevated — 8 clinical facilities</td><td>2 days ago</td><td>29h+</td><td>8 clinics</td><td>CMIO / IT</td><td><span class="badge bm">Monitoring</span></td><td style="font-size:11px;color:var(--text2)">Azure NSG change (CHG-1182) expected to resolve. Post-change monitoring active.</td></tr>
+        <tr><td style="font-weight:700">INC-0432</td><td><span class="badge bh">P2</span></td><td>Warehouse barcode scanner failure — Gauteng DC North aisle 7&ndash;12</td><td>3 days ago</td><td>49h+</td><td>DC operations</td><td>WMS team</td><td><span class="badge bm">Parts awaited</span></td><td style="font-size:11px;color:var(--text2)">Replacement scanners ordered. Manual pick process in place. ETA: tomorrow.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Incident trends + PIR -->
+  <div class="cg">
+    <div class="cb0">
+      <div class="st">P1 incidents — monthly trend (FY2025)</div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Jul 2024</span><span style="font-weight:700">3</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:33%;background:#4CAF50"></div></div>
+      </div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Aug 2024</span><span style="font-weight:700">4</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:44%;background:#4CAF50"></div></div>
+      </div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Sep 2024</span><span style="font-weight:700">5</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:55%;background:#EF9F27"></div></div>
+      </div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Oct 2024</span><span style="font-weight:700">4</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:44%;background:#4CAF50"></div></div>
+      </div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Nov 2024</span><span style="font-weight:700">6</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:66%;background:#EF9F27"></div></div>
+      </div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Dec 2024</span><span style="font-weight:700">8</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:88%;background:#E24B4A"></div></div>
+      </div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Jan 2025</span><span style="font-weight:700">7</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:77%;background:#EF9F27"></div></div>
+      </div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Feb 2025</span><span style="font-weight:700">6</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:66%;background:#EF9F27"></div></div>
+      </div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Mar 2025</span><span style="font-weight:700">5</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:55%;background:#EF9F27"></div></div>
+      </div>
+      <div class="cbar-wrap" style="margin-bottom:12px">
+        <div class="cbar-label"><span>Apr 2025</span><span style="font-weight:700">7</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:77%;background:#EF9F27"></div></div>
+      </div>
+      <div class="cbar-wrap">
+        <div class="cbar-label"><span>May 2025 (MTD)</span><span style="font-weight:700;color:var(--rt)">9</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:100%;background:#E24B4A"></div></div>
+      </div>
+      <div style="font-size:11px;color:var(--text2);margin-top:10px">
+        <span class="rag rag-r"></span>SAP recurring batch-window pattern (4 of 9 this month) — PIR-003 root cause investigation in progress.
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="cb0">
+        <div class="st">Outstanding post-incident reviews</div>
+        <div class="card" style="border-left-color:var(--rt)">
+          <div class="card-hdr"><span class="card-title">PIR-003 &mdash; SAP batch-window recurring P1</span><span class="badge bc">Overdue</span></div>
+          <div class="card-sub">4 separate SAP P1 incidents in May share the same Azure I/O saturation root cause during 03:00&ndash;05:00 SAST batch window. PIR due 16 May — not yet completed. Owner: VP Infrastructure / SAP Basis.</div>
+        </div>
+        <div class="card" style="border-left-color:var(--ot)">
+          <div class="card-hdr"><span class="card-title">PIR-002 &mdash; Dec 2024 peak trading outage</span><span class="badge bh">In progress</span></div>
+          <div class="card-sub">December P1 spike (8 incidents) during peak trading season. eCommerce and ERP simultaneous load not load-tested. PIR draft circulated — awaiting VP sign-off.</div>
+        </div>
+        <div class="card" style="border-left-color:var(--at);margin-bottom:0">
+          <div class="card-hdr"><span class="card-title">PIR-001 &mdash; Vodacom WAN failover failure (Feb)</span><span class="badge bm">In review</span></div>
+          <div class="card-sub">SD-WAN LTE failover did not trigger automatically on 4 rural stores during February WAN outage. Failover configuration gap identified. Remediation applied — PIR closure pending CISO sign-off.</div>
+        </div>
+      </div>
+
+      <div class="cb0">
+        <div class="st">Incident category breakdown &mdash; month to date</div>
+        <div class="stat-row"><span class="stat-label">Network / WAN (Vodacom MPLS)</span><span class="stat-val">3 P1 &bull; 2 P2</span></div>
+        <div class="stat-row"><span class="stat-label">SAP ERP / Azure performance</span><span class="stat-val">4 P1 &bull; 1 P2</span></div>
+        <div class="stat-row"><span class="stat-label">Endpoint / security (CrowdStrike)</span><span class="stat-val">0 P1 &bull; 1 P2</span></div>
+        <div class="stat-row"><span class="stat-label">eCommerce / loyalty platform</span><span class="stat-val">0 P1 &bull; 1 P2</span></div>
+        <div class="stat-row"><span class="stat-label">Clinical / MEDITECH</span><span class="stat-val">0 P1 &bull; 1 P2</span></div>
+        <div class="stat-row"><span class="stat-label">WMS / distribution</span><span class="stat-val">2 P1 &bull; 0 P2</span></div>
+        <div class="stat-row"><span class="stat-label">POS / dispensing</span><span class="stat-val">0 P1 &bull; 1 P2</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ TAB 3 — STORE OPERATIONS -->
+<div class="panel" id="p3">
+
+  <p class="intro">MGSA operates 650 retail pharmacy stores across all nine South African provinces. Each store runs a Verifone POS estate, MedScript dispensing system, MEDITECH clinical interface (where co-located with a clinical facility), loyalty terminal, and Vodacom or Rain MPLS WAN connection. The NOCC monitors store health via a centralised dashboard polling every 5 minutes.</p>
+
+  <div class="mrow">
+    <div class="mc"><div class="ml">Stores fully operational</div><div class="mv" style="color:var(--gt)">614</div><div class="ms">Of 650 total</div></div>
+    <div class="mc"><div class="ml">Stores degraded</div><div class="mv" style="color:var(--ot)">27</div><div class="ms">Partial capability</div></div>
+    <div class="mc"><div class="ml">Stores offline</div><div class="mv" style="color:var(--rt)">9</div><div class="ms">WAN or POS failure</div></div>
+    <div class="mc"><div class="ml">POS terminals EOS</div><div class="mv" style="color:var(--rt)">110</div><div class="ms">PCI-DSS risk &mdash; unpatched</div></div>
+    <div class="mc"><div class="ml">MedScript patch coverage</div><div class="mv" style="color:var(--at)">48%</div><div class="ms">310 of 650 on 4.7.2</div></div>
+    <div class="mc"><div class="ml">WAN SLA breach stores</div><div class="mv" style="color:var(--at)">23</div><div class="ms">Vodacom — formal notice</div></div>
+  </div>
+
+  <!-- Province heatmap -->
+  <div class="cb">
+    <div class="st">Province operational heatmap &mdash; stores</div>
+    <div class="tw" style="margin-bottom:0">
+      <table class="dt">
+        <thead><tr>
+          <th>Province</th>
+          <th style="width:70px;text-align:center">Stores</th>
+          <th style="width:70px;text-align:center">Operational</th>
+          <th style="width:70px;text-align:center">Degraded</th>
+          <th style="width:70px;text-align:center">Offline</th>
+          <th style="width:80px;text-align:center">WAN issue</th>
+          <th style="width:90px;text-align:center">EOS POS</th>
+          <th style="width:80px;text-align:center">Health</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700">Gauteng</td>
+            <td class="hc-1">196</td>
+            <td class="hc-2">179</td>
+            <td class="hc-3">12</td>
+            <td class="hc-3">5</td>
+            <td class="hc-3">11</td>
+            <td class="hc-4">38</td>
+            <td><span class="badge bm">91%</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">Western Cape</td>
+            <td class="hc-1">112</td>
+            <td class="hc-2">109</td>
+            <td class="hc-2">3</td>
+            <td class="hc-2">0</td>
+            <td class="hc-2">0</td>
+            <td class="hc-3">18</td>
+            <td><span class="badge bg">97%</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">KwaZulu-Natal</td>
+            <td class="hc-1">98</td>
+            <td class="hc-2">93</td>
+            <td class="hc-2">4</td>
+            <td class="hc-2">1</td>
+            <td class="hc-2">2</td>
+            <td class="hc-3">16</td>
+            <td><span class="badge bg">95%</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">Eastern Cape</td>
+            <td class="hc-1">64</td>
+            <td class="hc-2">61</td>
+            <td class="hc-2">2</td>
+            <td class="hc-2">1</td>
+            <td class="hc-2">2</td>
+            <td class="hc-3">11</td>
+            <td><span class="badge bg">95%</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">Limpopo</td>
+            <td class="hc-1">52</td>
+            <td class="hc-2">45</td>
+            <td class="hc-3">5</td>
+            <td class="hc-3">2</td>
+            <td class="hc-4">8</td>
+            <td class="hc-3">9</td>
+            <td><span class="badge bh">87%</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">Mpumalanga</td>
+            <td class="hc-1">44</td>
+            <td class="hc-2">40</td>
+            <td class="hc-2">3</td>
+            <td class="hc-2">1</td>
+            <td class="hc-3">4</td>
+            <td class="hc-3">8</td>
+            <td><span class="badge bm">91%</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">Free State</td>
+            <td class="hc-1">38</td>
+            <td class="hc-2">38</td>
+            <td class="hc-2">0</td>
+            <td class="hc-2">0</td>
+            <td class="hc-2">0</td>
+            <td class="hc-2">5</td>
+            <td><span class="badge bg">100%</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">North West</td>
+            <td class="hc-1">26</td>
+            <td class="hc-2">25</td>
+            <td class="hc-2">1</td>
+            <td class="hc-2">0</td>
+            <td class="hc-2">0</td>
+            <td class="hc-2">4</td>
+            <td><span class="badge bg">96%</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700">Northern Cape</td>
+            <td class="hc-1">20</td>
+            <td class="hc-2">19</td>
+            <td class="hc-2">1</td>
+            <td class="hc-2">0</td>
+            <td class="hc-2">0</td>
+            <td class="hc-2">1</td>
+            <td><span class="badge bg">95%</span></td>
+          </tr>
+          <tr style="background:var(--bg2)">
+            <td style="font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em">Total</td>
+            <td class="hc-1" style="font-weight:700">650</td>
+            <td class="hc-2" style="font-weight:700">609</td>
+            <td class="hc-3" style="font-weight:700">31</td>
+            <td class="hc-3" style="font-weight:700">10</td>
+            <td class="hc-3" style="font-weight:700">27</td>
+            <td class="hc-4" style="font-weight:700">110</td>
+            <td><span class="badge bm">94%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Store systems detail -->
+  <div class="cg">
+    <div class="cb0">
+      <div class="st">Store system coverage by platform</div>
+      <div class="cbar-wrap">
+        <div class="cbar-label"><span>Verifone POS — operational terminals</span><span style="font-weight:700;color:var(--gt)">97%</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:97%;background:#4CAF50"></div></div>
+      </div>
+      <div class="cbar-wrap">
+        <div class="cbar-label"><span>MedScript v4.7.2 patch installed</span><span style="font-weight:700;color:var(--at)">48%</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:48%;background:#EF9F27"></div></div>
+      </div>
+      <div class="cbar-wrap">
+        <div class="cbar-label"><span>Loyalty terminal active</span><span style="font-weight:700;color:var(--gt)">98%</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:98%;background:#4CAF50"></div></div>
+      </div>
+      <div class="cbar-wrap">
+        <div class="cbar-label"><span>WAN primary link healthy</span><span style="font-weight:700;color:var(--ot)">96%</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:96%;background:#EF9F27"></div></div>
+      </div>
+      <div class="cbar-wrap">
+        <div class="cbar-label"><span>CrowdStrike EDR installed (stores)</span><span style="font-weight:700;color:var(--rt)">41%</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:41%;background:#E24B4A"></div></div>
+      </div>
+      <div class="cbar-wrap">
+        <div class="cbar-label"><span>POS firmware — current (non-EOS)</span><span style="font-weight:700;color:var(--ot)">83%</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:83%;background:#EF9F27"></div></div>
+      </div>
+      <div class="cbar-wrap">
+        <div class="cbar-label"><span>Temperature sensor installed (cold-chain)</span><span style="font-weight:700;color:var(--ot)">87%</span></div>
+        <div class="cbar"><div class="cbar-fill" style="width:87%;background:#EF9F27"></div></div>
+      </div>
+    </div>
+
+    <div class="cb0">
+      <div class="st">Stores requiring urgent intervention</div>
+      <div class="tw" style="margin-bottom:0">
+        <table class="dt">
+          <thead><tr><th>Store</th><th>Region</th><th>Issue</th><th style="width:80px">Priority</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:700">#112 Sandton</td><td>Gauteng</td><td>SAHPRA audit site — MEDITECH latency INC-0434</td><td><span class="badge bc">P1 related</span></td></tr>
+            <tr><td style="font-weight:700">#047 Polokwane Central</td><td>Limpopo</td><td>No LTE backup — offline 4h16m. Manual ops only.</td><td><span class="badge bc">Offline</span></td></tr>
+            <tr><td style="font-weight:700">#301 Tembisa</td><td>Gauteng</td><td>EOS POS + no EDR + WAN degraded — triple risk</td><td><span class="badge bc">Critical</span></td></tr>
+            <tr><td style="font-weight:700">#287 Cape Town CBD</td><td>Western Cape</td><td>SAHPRA audit site — docs submitted, on-site Jul</td><td><span class="badge bm">Monitored</span></td></tr>
+            <tr><td style="font-weight:700">#431 Durban North</td><td>KwaZulu-Natal</td><td>SAHPRA audit site — MedScript patch 4.7.2 pending</td><td><span class="badge bm">Monitored</span></td></tr>
+            <tr><td style="font-weight:700">#089 Bushbuckridge</td><td>Mpumalanga</td><td>Rural store — WAN intermittent, no LTE, EOS POS</td><td><span class="badge bh">High</span></td></tr>
+            <tr><td style="font-weight:700">#214 Alexandra</td><td>Gauteng</td><td>Cold-chain sensor not installed — SAHPRA gap</td><td><span class="badge bm">Tracked</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ TAB 4 — INFRASTRUCTURE -->
+<div class="panel" id="p4">
+
+  <p class="intro">MGSA operates a hybrid cloud estate on Microsoft Azure (SA North region — primary), with a legacy SAP on-premise footprint at the Midrand data centre being decommissioned through FY2025. 100% of new workloads are cloud-native. Multi-cloud (AWS secondary) approved by the July 2025 Board — architecture scoping underway. The NOCC monitors Azure, WAN, DC, and endpoint infrastructure in real time.</p>
+
+  <div class="mrow">
+    <div class="mc"><div class="ml">Azure uptime (30d)</div><div class="mv" style="color:var(--gt)">99.5%</div><div class="ms">SA North region</div></div>
+    <div class="mc"><div class="ml">WAN circuits monitored</div><div class="mv">714</div><div class="ms">650 stores + DC + HQ</div></div>
+    <div class="mc"><div class="ml">WAN circuits degraded</div><div class="mv" style="color:var(--at)">27</div><div class="ms">Vodacom MPLS issue</div></div>
+    <div class="mc"><div class="ml">EDR endpoint coverage</div><div class="mv" style="color:var(--rt)">41%</div><div class="ms">2 674 of 6 520 endpoints</div></div>
+    <div class="mc"><div class="ml">On-prem DC migration</div><div class="mv" style="color:var(--at)">67%</div><div class="ms">Target 100% Dec 2025</div></div>
+    <div class="mc"><div class="ml">Azure cost vs budget</div><div class="mv" style="color:var(--ot)">+14%</div><div class="ms">R2.1M over Q2 budget</div></div>
+    <div class="mc"><div class="ml">Multi-cloud (AWS)</div><div class="mv" style="color:var(--at)">Scoping</div><div class="ms">Board approved Jul</div></div>
+    <div class="mc"><div class="ml">DR test last run</div><div class="mv" style="color:var(--rt)">9 months</div><div class="ms">Target: 6-monthly</div></div>
+  </div>
+
+  <div class="cg">
+    <div>
+      <div class="cb">
+        <div class="st">Azure estate — service summary</div>
+        <div class="stat-row"><span class="stat-label">Primary region</span><span class="stat-val">Azure South Africa North (Johannesburg)</span></div>
+        <div class="stat-row"><span class="stat-label">Secondary / DR region</span><span class="stat-val badge bc">None — single region risk</span></div>
+        <div class="stat-row"><span class="stat-label">Virtual machines</span><span class="stat-val">387 VMs active</span></div>
+        <div class="stat-row"><span class="stat-label">Storage consumed</span><span class="stat-val">1.84 PB</span></div>
+        <div class="stat-row"><span class="stat-label">SAP S/4HANA (Azure hosted)</span><span class="stat-val">Live — 97.1% uptime</span></div>
+        <div class="stat-row"><span class="stat-label">MEDITECH (Azure hosted)</span><span class="stat-val">Live — 99.6% uptime</span></div>
+        <div class="stat-row"><span class="stat-label">Azure Active Directory / Entra</span><span class="stat-val">12 847 identities managed</span></div>
+        <div class="stat-row"><span class="stat-label">MFA enforcement</span><span class="stat-val badge bm">84% — 16% gap</span></div>
+        <div class="stat-row"><span class="stat-label">Azure Sentinel (SIEM)</span><span class="stat-val badge bg">Active</span></div>
+        <div class="stat-row"><span class="stat-label">Azure cost over budget (Q2)</span><span class="stat-val" style="color:var(--ot)">+14% / +R2.1M</span></div>
+        <div class="stat-row"><span class="stat-label">Committed spend agreement</span><span class="stat-val">3-year EA to Mar 2027</span></div>
+        <div class="stat-row"><span class="stat-label">SLA penalty clause</span><span class="stat-val badge bc">None — negotiating</span></div>
+      </div>
+
+      <div class="cb0">
+        <div class="st">WAN estate — provider split</div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Vodacom MPLS (primary — 520 stores)</span><span style="font-weight:700">520 circuits</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:80%;background:var(--navy)"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Rain fibre (urban stores — 94 stores)</span><span style="font-weight:700">94 circuits</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:14%;background:var(--blue)"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Telkom (legacy — 36 stores, migrating)</span><span style="font-weight:700">36 circuits</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:5%;background:var(--teal)"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>LTE backup (SD-WAN failover)</span><span style="font-weight:700">481 stores capable</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:74%;background:#EF9F27"></div></div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:8px"><span class="rag rag-r"></span>169 stores have no LTE backup capability — rural and semi-rural locations. Single point of failure for WAN.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cb">
+        <div class="st">Endpoint estate — coverage &amp; risk</div>
+        <div class="stat-row"><span class="stat-label">Total managed endpoints</span><span class="stat-val">6 520</span></div>
+        <div class="stat-row"><span class="stat-label">CrowdStrike EDR installed</span><span class="stat-val" style="color:var(--rt)">2 674 (41%)</span></div>
+        <div class="stat-row"><span class="stat-label">Endpoints without EDR</span><span class="stat-val" style="color:var(--rt)">3 846 (59%)</span></div>
+        <div class="stat-row"><span class="stat-label">EOS POS terminals</span><span class="stat-val" style="color:var(--rt)">110</span></div>
+        <div class="stat-row"><span class="stat-label">Endpoints on unsupported OS</span><span class="stat-val" style="color:var(--at)">234</span></div>
+        <div class="stat-row"><span class="stat-label">Windows 11 migration</span><span class="stat-val">61% complete</span></div>
+        <div class="stat-row"><span class="stat-label">EDR deployment sprint (R18M)</span><span class="stat-val badge bpu">Pending Board Jul</span></div>
+        <div class="stat-row"><span class="stat-label">Darktrace NDR (network layer)</span><span class="stat-val badge bg">100% coverage</span></div>
+        <div class="stat-row"><span class="stat-label">Vulnerability scan last run</span><span class="stat-val">14 May 2025</span></div>
+        <div class="stat-row"><span class="stat-label">Critical CVEs unpatched</span><span class="stat-val" style="color:var(--rt)">38 (EOS POS devices)</span></div>
+      </div>
+
+      <div class="cb">
+        <div class="st">Midrand DC migration progress</div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>SAP workloads migrated to Azure</span><span style="font-weight:700;color:var(--gt)">100%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:100%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>File &amp; print services migrated</span><span style="font-weight:700;color:var(--gt)">100%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:100%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Legacy application servers</span><span style="font-weight:700;color:var(--at)">72%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:72%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Network / security appliances</span><span style="font-weight:700;color:var(--at)">60%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:60%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Backup &amp; archival systems</span><span style="font-weight:700;color:var(--ot)">44%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:44%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>DC decommission (full)</span><span style="font-weight:700;color:var(--ot)">67% overall</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:67%;background:#EF9F27"></div></div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:8px">Target: full DC exit December 2025. On current trajectory: March 2026 — 3-month delay risk.</div>
+      </div>
+
+      <div class="cb0">
+        <div class="st">Key infrastructure risks</div>
+        <div class="stat-row"><span class="stat-label"><span class="rag rag-r"></span>Single Azure region — no DR region configured</span><span><span class="badge bc">Critical</span></span></div>
+        <div class="stat-row"><span class="stat-label"><span class="rag rag-r"></span>59% endpoints without EDR protection</span><span><span class="badge bc">Critical</span></span></div>
+        <div class="stat-row"><span class="stat-label"><span class="rag rag-r"></span>169 stores WAN-only — no LTE backup</span><span><span class="badge bc">Critical</span></span></div>
+        <div class="stat-row"><span class="stat-label"><span class="rag rag-a"></span>Azure cost +14% vs Q2 budget</span><span><span class="badge bh">High</span></span></div>
+        <div class="stat-row"><span class="stat-label"><span class="rag rag-a"></span>DR not tested in 9 months</span><span><span class="badge bh">High</span></span></div>
+        <div class="stat-row"><span class="stat-label"><span class="rag rag-a"></span>16% identities without MFA</span><span><span class="badge bh">High</span></span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ TAB 5 — SERVICE DESK -->
+<div class="panel" id="p5">
+
+  <p class="intro">The MGSA National Support Operations Centre (NSOC) service desk handles technology support for 650 stores, 120 clinical facilities, head office, and distribution centres. ServiceNow is the ITSM platform. SLA targets are 84% for P1/P2 first response and 90% overall ticket resolution. Current SLA performance is 84% against an 90% target, driven by a backlog in EOS POS and WAN-related tickets.</p>
+
+  <div class="mrow">
+    <div class="mc"><div class="ml">Calls today</div><div class="mv">1 247</div><div class="ms">08:00&ndash;now SAST</div></div>
+    <div class="mc"><div class="ml">Open tickets</div><div class="mv" style="color:var(--at)">3 841</div><div class="ms">All priorities</div></div>
+    <div class="mc"><div class="ml">SLA compliance</div><div class="mv" style="color:var(--at)">84%</div><div class="ms">Target: 90%</div></div>
+    <div class="mc"><div class="ml">Avg first response</div><div class="mv" style="color:var(--at)">18m</div><div class="ms">Target: 15m</div></div>
+    <div class="mc"><div class="ml">First-call resolution</div><div class="mv" style="color:var(--at)">62%</div><div class="ms">Target: 75%</div></div>
+    <div class="mc"><div class="ml">Backlog (30d+)</div><div class="mv" style="color:var(--rt)">412</div><div class="ms">Needs escalation</div></div>
+    <div class="mc"><div class="ml">CSAT score</div><div class="mv" style="color:var(--at)">3.6/5</div><div class="ms">Target: 4.2</div></div>
+    <div class="mc"><div class="ml">Agents on shift</div><div class="mv">22</div><div class="ms">Of 28 rostered</div></div>
+  </div>
+
+  <div class="cg">
+    <div>
+      <div class="cb">
+        <div class="st">Ticket volume by category &mdash; month to date</div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>POS &amp; till issues (stores)</span><span style="font-weight:700">1 842</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:100%;background:var(--navy)"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>WAN / connectivity (stores)</span><span style="font-weight:700">1 204</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:65%;background:var(--blue)"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>MedScript dispensing system</span><span style="font-weight:700">987</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:54%;background:var(--teal)"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>SAP ERP user queries</span><span style="font-weight:700">744</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:40%;background:var(--purple)"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Loyalty &amp; eCommerce</span><span style="font-weight:700">612</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:33%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Email &amp; M365</span><span style="font-weight:700">498</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:27%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Clinical / MEDITECH</span><span style="font-weight:700">322</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:17%;background:#A61C00"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Access &amp; identity</span><span style="font-weight:700">289</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:16%;background:#5C3A7A"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Other</span><span style="font-weight:700">441</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:24%;background:var(--border)"></div></div>
+        </div>
+      </div>
+
+      <div class="cb0">
+        <div class="st">SLA performance trend &mdash; monthly</div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Jul 2024</span><span style="font-weight:700;color:var(--gt)">91%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:91%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Aug 2024</span><span style="font-weight:700;color:var(--gt)">90%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:90%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Sep 2024</span><span style="font-weight:700;color:var(--at)">88%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:88%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Oct 2024</span><span style="font-weight:700;color:var(--at)">87%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:87%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Nov 2024</span><span style="font-weight:700;color:var(--at)">86%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:86%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Dec 2024</span><span style="font-weight:700;color:var(--rt)">79%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:79%;background:#E24B4A"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Jan 2025</span><span style="font-weight:700;color:var(--at)">82%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:82%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Feb 2025</span><span style="font-weight:700;color:var(--at)">83%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:83%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Mar 2025</span><span style="font-weight:700;color:var(--at)">85%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:85%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Apr 2025</span><span style="font-weight:700;color:var(--at)">84%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:84%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>May 2025 MTD</span><span style="font-weight:700;color:var(--at)">84%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:84%;background:#EF9F27"></div></div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:8px">SLA has been below 90% target for 8 consecutive months. Root causes: EOS POS backlog (110 stores), Vodacom WAN ticket volume, and agent headcount 6 below establishment.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cb">
+        <div class="st">Service channel volumes &mdash; today</div>
+        <div style="background:#fff;border:.5px solid var(--border);border-radius:6px;overflow:hidden">
+          <div class="ch-row" style="background:var(--bg2)">
+            <span class="ch-name" style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2)">Channel</span>
+            <span class="ch-bar-wrap" style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2);padding:0 12px">Volume</span>
+            <span class="ch-vol" style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2)">Count</span>
+            <span class="ch-stat" style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text2)">SLA</span>
+          </div>
+          <div class="ch-row">
+            <span class="ch-name">Phone</span>
+            <span class="ch-bar-wrap"><div class="ch-bar"><div class="ch-fill" style="width:100%;background:var(--navy)"></div></div></span>
+            <span class="ch-vol">712</span>
+            <span class="ch-stat"><span class="badge bm">82%</span></span>
+          </div>
+          <div class="ch-row">
+            <span class="ch-name">ServiceNow portal</span>
+            <span class="ch-bar-wrap"><div class="ch-bar"><div class="ch-fill" style="width:63%;background:var(--blue)"></div></div></span>
+            <span class="ch-vol">451</span>
+            <span class="ch-stat"><span class="badge bg">91%</span></span>
+          </div>
+          <div class="ch-row">
+            <span class="ch-name">MS Teams chat</span>
+            <span class="ch-bar-wrap"><div class="ch-bar"><div class="ch-fill" style="width:12%;background:var(--teal)"></div></div></span>
+            <span class="ch-vol">84</span>
+            <span class="ch-stat"><span class="badge bg">94%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cb">
+        <div class="st">Top 5 recurring ticket types &mdash; root cause backlog</div>
+        <div class="card" style="border-left-color:var(--rt)">
+          <div class="card-hdr"><span class="card-title">EOS POS terminal faults — 110 stores</span><span class="badge bc">412 open tickets</span></div>
+          <div class="card-sub">Unpatched firmware causing peripheral disconnects and receipt printer failures. No vendor patch available — awaiting NCR Voyix supply. Compensating: manual void procedure documented.</div>
+        </div>
+        <div class="card" style="border-left-color:var(--ot)">
+          <div class="card-hdr"><span class="card-title">Vodacom WAN connectivity</span><span class="badge bh">287 open tickets</span></div>
+          <div class="card-sub">Recurring MPLS packet loss tickets across Gauteng North, Limpopo, and Mpumalanga. Vodacom SLA credit process active. SD-WAN LTE failover reducing impact to 19 of 23 affected stores.</div>
+        </div>
+        <div class="card" style="border-left-color:var(--at)">
+          <div class="card-hdr"><span class="card-title">SAP password resets &amp; access</span><span class="badge bm">198 open tickets</span></div>
+          <div class="card-sub">16% of SAP identities without MFA. Repeated lockouts due to session token behaviour post Azure Entra P2 rollout. MFA policy remediation in progress with CISO team.</div>
+        </div>
+        <div class="card" style="border-left-color:var(--at)">
+          <div class="card-hdr"><span class="card-title">MedScript v4.7.1 — slow dispensing queue</span><span class="badge bm">166 open tickets</span></div>
+          <div class="card-sub">Stores on pre-patch v4.7.1 experiencing 8&ndash;12 second dispensing queue delays. Patch 4.7.2 resolves issue — deployment 48% complete. Remaining 340 stores scheduled tonight.</div>
+        </div>
+        <div class="card" style="border-left-color:var(--bt);margin-bottom:0">
+          <div class="card-hdr"><span class="card-title">Loyalty points sync failures</span><span class="badge bp">122 open tickets</span></div>
+          <div class="card-sub">Store loyalty terminals losing sync with Salesforce during peak hours. API timeout threshold extended (INC-0437). New release 3.2 tonight expected to fully resolve.</div>
+        </div>
+      </div>
+
+      <div class="cb0">
+        <div class="st">Headcount vs establishment</div>
+        <div class="stat-row"><span class="stat-label">Agents — established</span><span class="stat-val">34</span></div>
+        <div class="stat-row"><span class="stat-label">Agents — filled</span><span class="stat-val" style="color:var(--at)">28</span></div>
+        <div class="stat-row"><span class="stat-label">Vacancies</span><span class="stat-val" style="color:var(--rt)">6</span></div>
+        <div class="stat-row"><span class="stat-label">Positions advertised</span><span class="stat-val">4</span></div>
+        <div class="stat-row"><span class="stat-label">Estimated impact on SLA</span><span class="stat-val">~4&ndash;5% SLA deficit</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ TAB 6 — DISTRIBUTION & WMS -->
+<div class="panel" id="p6">
+
+  <p class="intro">MGSA operates three national distribution centres — Gauteng (Midrand), KwaZulu-Natal (Pinetown), and Western Cape (Bellville) — supported by the Korber WMS platform. The DCs supply all 650 pharmacy stores and 120 clinical facilities with stock, controlled substances, and cold-chain medicines. The NOCC monitors DC system health, pick accuracy, dispatch SLAs, and cold-chain compliance in real time.</p>
+
+  <div class="mrow">
+    <div class="mc"><div class="ml">DC system uptime</div><div class="mv" style="color:var(--gt)">99.9%</div><div class="ms">Korber WMS — all DCs</div></div>
+    <div class="mc"><div class="ml">Orders processed today</div><div class="mv">8 412</div><div class="ms">All 3 DCs combined</div></div>
+    <div class="mc"><div class="ml">Pick accuracy</div><div class="mv" style="color:var(--gt)">99.2%</div><div class="ms">Target: 99.5%</div></div>
+    <div class="mc"><div class="ml">Dispatch SLA compliance</div><div class="mv" style="color:var(--at)">87%</div><div class="ms">Target: 95%</div></div>
+    <div class="mc"><div class="ml">Open DC incidents</div><div class="mv" style="color:var(--at)">2</div><div class="ms">Scanner fault &bull; WMS bug</div></div>
+    <div class="mc"><div class="ml">Cold-chain alerts (24h)</div><div class="mv" style="color:var(--at)">3</div><div class="ms">Gauteng DC — investigated</div></div>
+    <div class="mc"><div class="ml">ERP&ndash;WMS sync</div><div class="mv" style="color:var(--gt)">Live</div><div class="ms">SAP S/4HANA interface</div></div>
+    <div class="mc"><div class="ml">Stock accuracy</div><div class="mv" style="color:var(--gt)">98.7%</div><div class="ms">Last cycle count</div></div>
+  </div>
+
+  <div class="cg">
+    <div>
+      <div class="cb">
+        <div class="st">Distribution centre status — live</div>
+        <div class="card" style="border-left-color:var(--at)">
+          <div class="card-hdr"><span class="card-title">Gauteng DC — Midrand</span><span class="badge bm">Degraded — scanner fault</span></div>
+          <div class="card-sub">Aisles 7&ndash;12 running manual pick due to barcode scanner failure (INC-0432). Parts ETA tomorrow. 3 cold-chain temperature alerts in the past 24 hours — refrigeration unit 4 investigated and confirmed within spec. Daily throughput: 4 104 orders.</div>
+          <div style="margin-top:8px">
+            <div class="stat-row"><span class="stat-label">Orders today</span><span class="stat-val">4 104</span></div>
+            <div class="stat-row"><span class="stat-label">Pick accuracy</span><span class="stat-val" style="color:var(--at)">98.7% (manual process)</span></div>
+            <div class="stat-row"><span class="stat-label">Dispatch SLA</span><span class="stat-val" style="color:var(--at)">83%</span></div>
+            <div class="stat-row"><span class="stat-label">Cold-chain status</span><span class="stat-val badge bm">3 alerts — resolved</span></div>
+          </div>
+        </div>
+        <div class="card" style="border-left-color:var(--gt)">
+          <div class="card-hdr"><span class="card-title">KwaZulu-Natal DC — Pinetown</span><span class="badge bg">Operational</span></div>
+          <div class="card-sub">All systems nominal. Daily throughput 2 618 orders. Dispatch SLA at 94%. Cold-chain within spec. Staff at full capacity.</div>
+          <div style="margin-top:8px">
+            <div class="stat-row"><span class="stat-label">Orders today</span><span class="stat-val">2 618</span></div>
+            <div class="stat-row"><span class="stat-label">Pick accuracy</span><span class="stat-val" style="color:var(--gt)">99.5%</span></div>
+            <div class="stat-row"><span class="stat-label">Dispatch SLA</span><span class="stat-val" style="color:var(--gt)">94%</span></div>
+            <div class="stat-row"><span class="stat-label">Cold-chain status</span><span class="stat-val badge bg">All units in spec</span></div>
+          </div>
+        </div>
+        <div class="card" style="border-left-color:var(--gt);margin-bottom:0">
+          <div class="card-hdr"><span class="card-title">Western Cape DC — Bellville</span><span class="badge bg">Operational</span></div>
+          <div class="card-sub">All systems nominal. Daily throughput 1 690 orders. Dispatch SLA at 96%. Weekend seasonal stock replenishment build underway for 112 Western Cape stores.</div>
+          <div style="margin-top:8px">
+            <div class="stat-row"><span class="stat-label">Orders today</span><span class="stat-val">1 690</span></div>
+            <div class="stat-row"><span class="stat-label">Pick accuracy</span><span class="stat-val" style="color:var(--gt)">99.6%</span></div>
+            <div class="stat-row"><span class="stat-label">Dispatch SLA</span><span class="stat-val" style="color:var(--gt)">96%</span></div>
+            <div class="stat-row"><span class="stat-label">Cold-chain status</span><span class="stat-val badge bg">All units in spec</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cb">
+        <div class="st">Korber WMS — system health</div>
+        <div class="stat-row"><span class="stat-label">WMS platform uptime (30d)</span><span class="stat-val" style="color:var(--gt)">99.9%</span></div>
+        <div class="stat-row"><span class="stat-label">SAP S/4HANA ERP interface</span><span class="stat-val badge bm">Degraded (INC-0441)</span></div>
+        <div class="stat-row"><span class="stat-label">ERP&ndash;WMS sync delay (current)</span><span class="stat-val" style="color:var(--at)">+4 min (SAP degradation)</span></div>
+        <div class="stat-row"><span class="stat-label">WMS user sessions active</span><span class="stat-val">214</span></div>
+        <div class="stat-row"><span class="stat-label">Handheld scanner fleet</span><span class="stat-val">847 devices</span></div>
+        <div class="stat-row"><span class="stat-label">Scanners offline</span><span class="stat-val" style="color:var(--at)">34 (Midrand fault)</span></div>
+        <div class="stat-row"><span class="stat-label">Last full WMS backup</span><span class="stat-val">04:00 SAST today</span></div>
+        <div class="stat-row"><span class="stat-label">Korber version</span><span class="stat-val">K8.2.4 — current</span></div>
+        <div class="stat-row"><span class="stat-label">Next planned upgrade</span><span class="stat-val">K8.3 — Aug 2025</span></div>
+      </div>
+
+      <div class="cb">
+        <div class="st">Controlled substance management &mdash; Schedule 5/6</div>
+        <div class="stat-row"><span class="stat-label">Schedule 6 dispatch compliance</span><span class="stat-val" style="color:var(--gt)">100%</span></div>
+        <div class="stat-row"><span class="stat-label">Dual-authorisation picks logged</span><span class="stat-val" style="color:var(--gt)">All recorded</span></div>
+        <div class="stat-row"><span class="stat-label">SAHPRA reconciliation (monthly)</span><span class="stat-val">Due 31 May</span></div>
+        <div class="stat-row"><span class="stat-label">Chain of custody breaks (MTD)</span><span class="stat-val" style="color:var(--gt)">0</span></div>
+        <div class="stat-row"><span class="stat-label">Variance investigation open</span><span class="stat-val" style="color:var(--gt)">None</span></div>
+      </div>
+
+      <div class="cb0">
+        <div class="st">Dispatch SLA compliance trend &mdash; monthly</div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Feb 2025</span><span style="font-weight:700;color:var(--gt)">97%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:97%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Mar 2025</span><span style="font-weight:700;color:var(--gt)">96%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:96%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Apr 2025</span><span style="font-weight:700;color:var(--at)">91%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:91%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>May 2025 MTD</span><span style="font-weight:700;color:var(--at)">87%</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:87%;background:#EF9F27"></div></div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:8px">SLA drop in Apr&ndash;May driven by Gauteng DC scanner faults and SAP ERP interface delays during batch-window incidents.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ TAB 7 — CONTINUITY & DR -->
+<div class="panel" id="p7">
+
+  <p class="intro">MGSA's Business Continuity and Disaster Recovery programme covers all Tier 1 and Tier 2 systems. The NOCC owns operational continuity procedures; the CISO and VP Infrastructure own the DR plan. The last full DR test was conducted 9 months ago — overdue against the 6-month target. The single Azure region dependency (no DR region configured) is the primary unresolved BC risk. Multi-cloud investment approved by July 2025 Board will address the DR region gap in Q4 2025.</p>
+
+  <div class="mrow">
+    <div class="mc"><div class="ml">BC plan status</div><div class="mv" style="color:var(--at)">Current</div><div class="ms">Last reviewed Feb 2025</div></div>
+    <div class="mc"><div class="ml">DR test last run</div><div class="mv" style="color:var(--rt)">9 months ago</div><div class="ms">Target: 6-monthly</div></div>
+    <div class="mc"><div class="ml">Azure DR region</div><div class="mv" style="color:var(--rt)">None</div><div class="ms">Single region — critical</div></div>
+    <div class="mc"><div class="ml">RTO target (Tier 1)</div><div class="mv">4h</div><div class="ms">SAP, clinical, eComm</div></div>
+    <div class="mc"><div class="ml">RPO target (Tier 1)</div><div class="mv">1h</div><div class="ms">All Tier 1 systems</div></div>
+    <div class="mc"><div class="ml">BC plan activation count</div><div class="mv" style="color:var(--at)">3</div><div class="ms">FY2025 YTD</div></div>
+    <div class="mc"><div class="ml">Stores with manual ops SOP</div><div class="mv" style="color:var(--at)">71%</div><div class="ms">462 of 650</div></div>
+    <div class="mc"><div class="ml">Multi-cloud DR (AWS)</div><div class="mv" style="color:var(--at)">Scoping</div><div class="ms">Q4 2025 target</div></div>
+  </div>
+
+  <div class="cg">
+    <div>
+      <div class="cb">
+        <div class="st">DR readiness by system tier</div>
+        <div class="tw" style="margin-bottom:0">
+          <table class="dt">
+            <thead><tr>
+              <th>System</th>
+              <th style="width:60px">Tier</th>
+              <th style="width:60px">RTO</th>
+              <th style="width:60px">RPO</th>
+              <th style="width:80px">DR tested</th>
+              <th style="width:90px">DR method</th>
+              <th style="width:80px">Status</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="font-weight:700">SAP S/4HANA ERP</td><td style="text-align:center"><span class="badge bc">1</span></td><td>4h</td><td>1h</td><td style="color:var(--rt)">9 months</td><td>Azure backup</td><td><span class="badge bh">Overdue test</span></td></tr>
+              <tr><td style="font-weight:700">MEDITECH Clinical</td><td style="text-align:center"><span class="badge bc">1</span></td><td>4h</td><td>1h</td><td style="color:var(--rt)">9 months</td><td>Azure backup</td><td><span class="badge bh">Overdue test</span></td></tr>
+              <tr><td style="font-weight:700">eCommerce platform</td><td style="text-align:center"><span class="badge bc">1</span></td><td>2h</td><td>30m</td><td style="color:var(--rt)">9 months</td><td>Azure HA zones</td><td><span class="badge bh">Overdue test</span></td></tr>
+              <tr><td style="font-weight:700">POS estate (stores)</td><td style="text-align:center"><span class="badge bc">1</span></td><td>1h</td><td>N/A</td><td style="color:var(--at)">6 months</td><td>Manual SOP</td><td><span class="badge bm">Partial SOP</span></td></tr>
+              <tr><td style="font-weight:700">MedScript dispensing</td><td style="text-align:center"><span class="badge bc">1</span></td><td>2h</td><td>1h</td><td style="color:var(--rt)">9 months</td><td>Azure backup</td><td><span class="badge bh">Overdue test</span></td></tr>
+              <tr><td style="font-weight:700">Loyalty platform</td><td style="text-align:center"><span class="badge bh">2</span></td><td>8h</td><td>4h</td><td style="color:var(--at)">7 months</td><td>Salesforce HA</td><td><span class="badge bm">Due soon</span></td></tr>
+              <tr><td style="font-weight:700">Korber WMS</td><td style="text-align:center"><span class="badge bh">2</span></td><td>4h</td><td>1h</td><td style="color:var(--gt)">4 months</td><td>Azure backup</td><td><span class="badge bg">Current</span></td></tr>
+              <tr><td style="font-weight:700">Microsoft 365</td><td style="text-align:center"><span class="badge bh">2</span></td><td>4h</td><td>1h</td><td>N/A</td><td>Microsoft HA</td><td><span class="badge bg">Vendor-managed</span></td></tr>
+              <tr><td style="font-weight:700">Darktrace NDR</td><td style="text-align:center"><span class="badge bm">3</span></td><td>8h</td><td>4h</td><td style="color:var(--gt)">3 months</td><td>Sensor cluster</td><td><span class="badge bg">Current</span></td></tr>
+              <tr><td style="font-weight:700">ServiceNow ITSM</td><td style="text-align:center"><span class="badge bm">3</span></td><td>8h</td><td>4h</td><td>N/A</td><td>ServiceNow HA</td><td><span class="badge bg">Vendor-managed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cb0">
+        <div class="st">BC plan activations &mdash; FY2025 YTD</div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--rt)"></div>
+          <div class="tl-body">
+            <div class="tl-time">December 2024</div>
+            <div class="tl-title">Peak trading — manual dispensing activation (23 stores)</div>
+            <div class="tl-desc">SAP overload during December peak. Manual paper-based dispensing SOP activated at 23 Gauteng stores for 4h 12m. PIR identified load-test gap.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#EF9F27"></div>
+          <div class="tl-body">
+            <div class="tl-time">February 2025</div>
+            <div class="tl-title">Vodacom rural WAN failure — 4 stores isolated 6h+</div>
+            <div class="tl-desc">LTE failover did not trigger on 4 rural stores. Cached-mode POS and manual loyalty recording activated. PIR-001 — failover config remediated.</div>
+          </div>
+        </div>
+        <div class="tl-item" style="border-bottom:none;margin-bottom:0;padding-bottom:0">
+          <div class="tl-dot" style="background:#EF9F27"></div>
+          <div class="tl-body">
+            <div class="tl-time">May 2025 — active</div>
+            <div class="tl-title">SAP batch-window degradation — manual dispensing (23 stores)</div>
+            <div class="tl-desc">Current P1-0441. Manual paper dispensing active at 23 stores since 04:17 SAST. BC SOP working as designed. PIR-003 root cause investigation in progress.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cb">
+        <div class="st">Critical DR gaps &amp; remediation plan</div>
+        <div class="notice notice-r">
+          <strong>GAP-DR-01 &mdash; No Azure DR region configured</strong><br>
+          All MGSA Tier 1 workloads run on a single Azure South Africa North region. A regional Azure outage would take down SAP, MEDITECH, eCommerce, MedScript, and the loyalty platform simultaneously with no automatic failover. Multi-cloud (AWS secondary) investment (R12M) approved at July 2025 Board. DR region will be established in Q4 2025.
+        </div>
+        <div class="notice notice-a">
+          <strong>GAP-DR-02 &mdash; DR test overdue by 3 months</strong><br>
+          Last full DR failover test was 9 months ago. 6-month test cycle is mandated by the BCP. No test has been scheduled due to single-region constraint — a DR test cannot safely be run without a DR target region. Test planned for Q4 2025 once AWS secondary is provisioned.
+        </div>
+        <div class="notice notice-a">
+          <strong>GAP-DR-03 &mdash; 29% of stores without manual operations SOP</strong><br>
+          188 stores do not have a documented manual operations SOP covering POS failure, WAN outage, or dispensing system unavailability. Store manager training and SOP issuance to be completed by August 2025. NOCC to verify coverage via quarterly drill.
+        </div>
+        <div class="notice notice-b">
+          <strong>Remediation roadmap</strong><br>
+          Q3 2025: Manual ops SOP issued to all 650 stores. Breach notification runbook linked to NOCC. Q4 2025: AWS secondary region provisioned. Azure &ndash; AWS DR architecture deployed. Full Tier 1 DR failover test executed. BC plan updated and Board-presented.
+        </div>
+      </div>
+
+      <div class="cb0">
+        <div class="st">Manual operations SOP — store coverage</div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Gauteng</span><span style="font-weight:700;color:var(--at)">68% (133/196)</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:68%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Western Cape</span><span style="font-weight:700;color:var(--gt)">92% (103/112)</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:92%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>KwaZulu-Natal</span><span style="font-weight:700;color:var(--gt)">81% (79/98)</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:81%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Eastern Cape</span><span style="font-weight:700;color:var(--at)">73% (47/64)</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:73%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Limpopo</span><span style="font-weight:700;color:var(--at)">63% (33/52)</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:63%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Mpumalanga</span><span style="font-weight:700;color:var(--at)">61% (27/44)</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:61%;background:#EF9F27"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Free State</span><span style="font-weight:700;color:var(--gt)">87% (33/38)</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:87%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>North West</span><span style="font-weight:700;color:var(--gt)">88% (23/26)</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:88%;background:#4CAF50"></div></div>
+        </div>
+        <div class="cbar-wrap">
+          <div class="cbar-label"><span>Northern Cape</span><span style="font-weight:700;color:var(--gt)">95% (19/20)</span></div>
+          <div class="cbar"><div class="cbar-fill" style="width:95%;background:#4CAF50"></div></div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);margin-top:10px">Target: 100% by August 2025. Current: 71% (462 of 650 stores). 188 stores require SOP issuance.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
